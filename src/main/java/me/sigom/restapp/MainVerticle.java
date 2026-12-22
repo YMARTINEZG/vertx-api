@@ -9,13 +9,12 @@ import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MainVerticle extends AbstractVerticle {
 
-    private final List<JsonObject> items = new ArrayList<>();
+
     @Override
     public void start() {
         // Create an HTTP server
@@ -38,15 +37,17 @@ public class MainVerticle extends AbstractVerticle {
         response.putHeader("Content-Type", "text/html");
 
         // Send HTML content as the response
-        response.end("<html><body><h1>Vert.x v1.0 application!, if you see this triggers is working yeahh!!</h1></body></html>");
+        response.end("<html><body><h1>Vert.x v3.0 application!, if you see this triggers is working yeahh!!</h1></body></html>");
     }
 
     private void checkHealth(RoutingContext ctx) {
-        JsonObject item = new JsonObject();
-        item.put("status", "healthy");
-        item.put("today", LocalDate.now());
-        item.put("healthy", 2);
-        items.add(item);
+        List<JsonObject> items = new ArrayList<>();
+        JsonObject component = new JsonObject();
+        component.put("status", "healthy");
+        component.put("DB", "OK");
+        component.put("Kafka", "Down");
+        component.put("Redis", "OK");
+        items.add(component);
         ctx.response()
                 .putHeader("content-type", "application/json")
                 .end(new JsonArray(items).encode());
