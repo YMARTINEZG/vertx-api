@@ -37,7 +37,7 @@ public class MainVerticle extends AbstractVerticle {
         response.putHeader("Content-Type", "text/html");
 
         // Send HTML content as the response
-        response.end("<html><body><h1>Vert.x v3.0 application!, if you see this triggers is working yeahh!!</h1></body></html>");
+        response.end("<html><body><h1>Vert.x v5.0 application!, if you see this triggers is working yeahh!!</h1></body></html>");
     }
 
     private void checkHealth(RoutingContext ctx) {
