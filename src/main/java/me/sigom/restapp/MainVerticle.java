@@ -45,8 +45,8 @@ public class MainVerticle extends AbstractVerticle {
         JsonObject component = new JsonObject();
         component.put("status", "healthy");
         component.put("DB", "OK");
-        component.put("Kafka", "Down");
-        component.put("Version", "v5.0");
+        component.put("Welcome", "Pipelines!");
+        component.put("Version", "v6.0");
         items.add(component);
         ctx.response()
                 .putHeader("content-type", "application/json")
