@@ -46,7 +46,7 @@ public class MainVerticle extends AbstractVerticle {
         component.put("status", "healthy");
         component.put("DB", "OK");
         component.put("Kafka", "Down");
-        component.put("Redis", "OK");
+        component.put("Version", "v5.0");
         items.add(component);
         ctx.response()
                 .putHeader("content-type", "application/json")
