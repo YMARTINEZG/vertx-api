@@ -37,7 +37,7 @@ public class MainVerticle extends AbstractVerticle {
         response.putHeader("Content-Type", "text/html");
 
         // Send HTML content as the response
-        response.end("<html><body><h1>Vert.x v10.0 application!, if you see this triggers is working yeahh!!</h1></body></html>");
+        response.end("<html><body style='background-color:rgb(129, 203, 205);'><h1>Welcome to Publix - Verxt Pipeline - trigger Demo</h1><p>Learn technology through practical, real-world demo</p><p>Application Version: V1</p></body></html>");
     }
 
     private void checkHealth(RoutingContext ctx) {
