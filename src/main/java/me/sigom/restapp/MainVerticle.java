@@ -36,11 +36,11 @@ public class MainVerticle extends AbstractVerticle {
         response.putHeader("Content-Type", "text/html");
 
         // Send HTML content as the response
-        response.end("<html><body style='background-color:rgb(129, 203, 205);'><h1>Welcome to Publix - Vertx Pipeline - trigger Demo</h1><p>Learn technology through practical, real-world demo</p><p>Lakeland 2026</p></body></html>");
+        response.end("<html><body style='background-color:rgb(129, 203, 205);'><h1>Welcome to Publix - Vertx Pipeline - trigger Demo</h1><p>Learn technology through practical, real-world demo</p><p>Lakeland , Florida 2026</p></body></html>");
     }
 
     private void checkHealth(RoutingContext ctx) {
-        String appVersion = System.getenv().getOrDefault("APP_VERSION", "3.0.0");
+        String appVersion = System.getenv().getOrDefault("APP_VERSION", "4.0.0");
         String appManifest = System.getenv().getOrDefault("APP_MANIFEST", "My Company Inc.");
 
         List<JsonObject> items = new ArrayList<>();
