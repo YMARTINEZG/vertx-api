@@ -40,7 +40,7 @@ public class MainVerticle extends AbstractVerticle {
     }
 
     private void checkHealth(RoutingContext ctx) {
-        String appVersion = System.getenv().getOrDefault("APP_VERSION", "2.0.0");
+        String appVersion = System.getenv().getOrDefault("APP_VERSION", "3.0.0");
         String appManifest = System.getenv().getOrDefault("APP_MANIFEST", "My Company Inc.");
 
         List<JsonObject> items = new ArrayList<>();
