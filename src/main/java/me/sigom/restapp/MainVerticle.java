@@ -39,7 +39,7 @@ public class MainVerticle extends AbstractVerticle {
         response.end("<html><body style='background-color:rgb(129, 203, 205);'>" +
                 "<h1>Welcome to Publix - Vertx Pipeline - trigger Demo</h1>" +
                 "<p>Learn technology through practical, real-world demo</p>" +
-                "<h2>Pipelines - webhook - triggers </h2>" +
+                "<h2>Pipelines - webhook - triggers - listeners </h2>" +
                 "<p>City of Lakeland , Florida 2027</p></body></html>");
     }
 
