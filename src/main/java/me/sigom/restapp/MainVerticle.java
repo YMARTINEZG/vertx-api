@@ -36,7 +36,11 @@ public class MainVerticle extends AbstractVerticle {
         response.putHeader("Content-Type", "text/html");
 
         // Send HTML content as the response
-        response.end("<html><body style='background-color:rgb(129, 203, 205);'><h1>Welcome to Publix - Vertx Pipeline - trigger Demo</h1><p>Learn technology through practical, real-world demo</p><p>City of Lakeland , Florida 2027</p></body></html>");
+        response.end("<html><body style='background-color:rgb(129, 203, 205);'>" +
+                "<h1>Welcome to Publix - Vertx Pipeline - trigger Demo</h1>" +
+                "<p>Learn technology through practical, real-world demo</p>" +
+                "<h2>Pipelines - webhook - triggers </h2>" +
+                "<p>City of Lakeland , Florida 2027</p></body></html>");
     }
 
     private void checkHealth(RoutingContext ctx) {
