@@ -8,7 +8,6 @@ import io.vertx.core.json.JsonArray;
 import io.vertx.core.json.JsonObject;
 import io.vertx.ext.web.Router;
 import io.vertx.ext.web.RoutingContext;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,16 +36,19 @@ public class MainVerticle extends AbstractVerticle {
         response.putHeader("Content-Type", "text/html");
 
         // Send HTML content as the response
-        response.end("<html><body style='background-color:rgb(129, 203, 205);'><h1>Welcome to Publix - Verxt Pipeline - trigger Demo</h1><p>Learn technology through practical, real-world demo</p><p>Application Version: V1</p></body></html>");
+        response.end("<html><body style='background-color:rgb(129, 203, 205);'><h1>Welcome to Publix - Vertx Pipeline - trigger Demo</h1><p>Learn technology through practical, real-world demo</p><p>Application Version: V1</p></body></html>");
     }
 
     private void checkHealth(RoutingContext ctx) {
+        String appVersion = System.getenv().getOrDefault("APP_VERSION", "1.0.0");
+        String appManifest = System.getenv().getOrDefault("APP_MANIFEST", "My Company Inc.");
+
         List<JsonObject> items = new ArrayList<>();
         JsonObject component = new JsonObject();
         component.put("status", "healthy");
         component.put("DB", "OK");
-        component.put("Welcome", "Secrets Pipelines!");
-        component.put("Version", "v7.0");
+        component.put("Property of", appManifest);
+        component.put("Version", appVersion);
         items.add(component);
         ctx.response()
                 .putHeader("content-type", "application/json")
